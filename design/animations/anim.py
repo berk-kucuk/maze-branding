@@ -237,7 +237,9 @@ def runner_frames(n=192, cols=28, rows=16, seed=5, runners=5):
             loop = path + [path[0]]
             L = len(path)
             head = ((i / n) + k / len(circuits)) % 1.0 * L       # one lap per loop
-            def at(s_):
+            # L and loop bound now, not looked up later (audit BR1; it was
+            # always called within this iteration, so frames are unchanged).
+            def at(s_, L=L, loop=loop):
                 s_ %= L; a = min(int(s_), L - 1); fr = s_ - a    # float % can return L
                 (x1, y1), (x2, y2) = centre(loop[a]), centre(loop[a + 1])
                 return x1 + (x2 - x1) * fr, y1 + (y2 - y1) * fr

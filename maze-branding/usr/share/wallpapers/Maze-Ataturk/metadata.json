@@ -3,10 +3,14 @@
         "Authors": [
             {
                 "Name": "Maze Linux"
+            },
+            {
+                "Name": "Photographs: Mustafa Kemal Atatürk, 1920s–1930s (public domain, via Wikimedia Commons)"
             }
         ],
+        "Description": "Four portraits of Mustafa Kemal Atatürk, shown in turn (a Maze Wallpaper pack)",
         "Id": "Maze-Ataturk-1",
         "License": "CC-BY-SA-4.0",
-        "Name": "Maze Ataturk 1"
+        "Name": "Maze Atatürk"
     }
 }

@@ -205,7 +205,6 @@ def d_prism(out):
     for i in range(N):
         tt = i / (N - 1)
         a0 = math.radians(-2.0 + 13.0 * tt)
-        w = math.radians(0.11) + rr * 0
         g = np.exp(-((th - a0) / (math.radians(0.16) + 2.2 * K / np.maximum(rr, 1))) ** 2)
         spec += g[..., None] * wl_rgb(tt)
     spec *= (ax > 0)[..., None] * (1 / N * 7) * (np.exp(-rr / (0.45 * W)) * ss(0, 40 * K, rr))[..., None]

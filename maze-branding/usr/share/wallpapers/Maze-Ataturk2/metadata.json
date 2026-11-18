@@ -3,10 +3,14 @@
         "Authors": [
             {
                 "Name": "Maze Linux"
+            },
+            {
+                "Name": "Photograph: LordReco, \"Anıtkabir gün batımı\" (CC BY-SA 4.0, via Wikimedia Commons)"
             }
         ],
+        "Description": "Anıtkabir, Ankara",
         "Id": "Maze-Ataturk-2",
         "License": "CC-BY-SA-4.0",
-        "Name": "Maze Ataturk 2"
+        "Name": "Maze Atatürk — Anıtkabir"
     }
 }

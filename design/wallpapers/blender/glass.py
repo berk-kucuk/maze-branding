@@ -371,7 +371,7 @@ def s_exploded(sc):
     g = frosted("bar", 0.16)
     rnd = random.Random(3)
     root = bpy.data.objects.new("root", None); sc.collection.objects.link(root)
-    for i, o in enumerate(parts):
+    for o in parts:
         bpy.context.view_layer.objects.active = o
         bpy.ops.object.select_all(action="DESELECT"); o.select_set(True)
         bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY")

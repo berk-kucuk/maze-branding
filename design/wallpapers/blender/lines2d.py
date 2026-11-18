@@ -122,7 +122,7 @@ def flow(out):
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     rng = np.random.default_rng(5)
     bright = np.exp(-(((np.mgrid[0:H, 0:W][1] - cx) / 1300.0) ** 2 + ((np.mgrid[0:H, 0:W][0] - cy) / 800.0) ** 2))
-    for k in range(1500):
+    for _ in range(1500):
         x, y = rng.uniform(-200, W), rng.uniform(0, H + 400)
         pts = []
         for _ in range(420):

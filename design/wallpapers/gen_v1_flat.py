@@ -267,7 +267,6 @@ def d_monolith(out, logo, mark):
     canvas[max(0, oy):y1, ox:x1] = a[max(0, -oy):max(0, -oy) + (y1 - max(0, oy)), :x1 - ox]
     # emboss: light from top-left
     sh = np.roll(np.roll(canvas, 10 * SS, 0), 10 * SS, 1)
-    hi = np.roll(np.roll(canvas, -3 * SS, 0), -3 * SS, 1)
     body = canvas * 0.075
     edge_hi = np.clip(canvas - np.roll(np.roll(canvas, 4 * SS, 0), 4 * SS, 1), 0, 1) * 0.5
     shadow = np.clip(sh - canvas, 0, 1)

@@ -69,7 +69,6 @@ def make(out, blobs, radius, seed, tex=0.07):
     light = field(blobs, radius)
     mz = maze_mask(64, seed)
     mz = np.asarray(Image.fromarray((mz * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
-    lum = light.max(axis=2, keepdims=True)
     a = light * (1 - tex) + light * mz[..., None] * tex * 3.0
     mk = mark_layer(58, W - 150, H - 150)
     a = a * (1 - mk[..., None]) + mk[..., None] * 0.82

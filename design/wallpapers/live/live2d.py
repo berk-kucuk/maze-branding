@@ -475,7 +475,6 @@ def weave(t):
     cx, cy = W / 2, H / 2
     ms = 4 * cell; clear = ms / 2 + cell * 0.6
     maxd = math.hypot(W / 2, H / 2)
-    bright = np.zeros((rows, cols))
 
     def tiles(c):
         c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(3 * K)

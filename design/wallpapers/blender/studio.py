@@ -89,7 +89,7 @@ def s_eclipse(sc):
     m.data.materials.append(mat("black", (0.004, 0.004, 0.005), rough=0.3, coat=0.0))
     back = area_light("back", (0, 1.2, 1.25), (-90, 0, 0), 0.6, 220, (0.80, 0.86, 1.0), shape="DISK")
     back.rotation_euler = (math.radians(-90), 0, 0)  # points toward -Y, the camera
-    b2 = area_light("halo", (0, 3.5, 1.25), (-90, 0, 0), 3.0, 60, (0.72, 0.80, 1.0), shape="DISK")
+    area_light("halo", (0, 3.5, 1.25), (-90, 0, 0), 3.0, 60, (0.72, 0.80, 1.0), shape="DISK")
     if "--nohaze" not in argv: haze(0.02, 16, 0.9, (0, 6.5, 1.25), scale=(1, 0.5, 0.6))
     camera((0, -34, 1.25), (0, 0, 1.25), lens=85, focus=(0, 0, 1.25), fstop=2.0)
 

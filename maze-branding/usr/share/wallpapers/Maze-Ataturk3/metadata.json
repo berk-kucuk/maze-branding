@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Maze Linux"
+            },
+            {
+                "Name": "Photograph: Atatürk leaving the Grand National Assembly, Ankara (public domain, via Wikimedia Commons)"
+            }
+        ],
+        "Description": "Türkiye Büyük Millet Meclisi, Ankara",
+        "Id": "Maze-Ataturk-3",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Maze Atatürk — TBMM"
+    }
+}
