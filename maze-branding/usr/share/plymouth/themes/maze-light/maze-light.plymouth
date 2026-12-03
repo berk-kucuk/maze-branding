@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Light
+Description=A blade of light sweeps across a graphite mark
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-light
+ScriptFile=/usr/share/plymouth/themes/maze-light/maze.script

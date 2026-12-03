@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Layers
+Description=The rings of the mark part in depth and lock back together
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-layers
+ScriptFile=/usr/share/plymouth/themes/maze-layers/maze.script

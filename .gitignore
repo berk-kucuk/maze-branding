@@ -7,3 +7,6 @@
 # copied into maze-branding/usr/share/wallpapers/; the generators stay tracked.
 design/wallpapers/adaylar*/
 __pycache__/
+
+# Plymouth animation candidates, likewise: render output, not sources.
+design/plymouth/adaylar*/

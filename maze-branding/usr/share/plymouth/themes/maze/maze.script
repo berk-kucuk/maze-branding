@@ -85,6 +85,46 @@ global.background.sprite = SpriteNew();
 if (global.has_logo)
   global.logo.sprite = SpriteNew();
 
+# ------------------------------- Animation ------------------------------------
+# A theme variant may ship frame-00.png, frame-01.png, ... next to this script
+# (the maze-* variants do; the plain "maze" theme does not). When it does, the
+# frames loop where the logo would be, at 25 fps (Plymouth refreshes at 50 Hz,
+# so a frame is held for two refreshes). When it does not, anim.count stays 0,
+# none of the animation code runs and the logo is shown exactly as before.
+# Frames are loaded once here; layout() scales them to the screen.
+
+fun frame_name (i)
+  {
+    if (i < 10)
+      return "frame-0" + i + ".png";
+    return "frame-" + i + ".png";
+  }
+
+global.anim.count = 0;
+global.anim.index = 0;
+global.anim.hold = 0;
+global.anim.size = 0;
+if (global.has_logo)
+  {
+    local.more = 1;
+    while (more && global.anim.count < 250)
+      {
+        local.img = ImageNew(frame_name(global.anim.count));
+        if (img)
+          {
+            global.anim.frames[global.anim.count] = img;
+            global.anim.count++;
+          }
+        else
+          more = 0;
+      }
+  }
+if (global.anim.count > 0)
+  {
+    global.anim.sprite = SpriteNew();
+    global.logo.sprite.SetOpacity(0);
+  }
+
 global.progress_box.base = ImageNew("progress_box.png");
 global.progress_bar.base = ImageNew("progress_bar.png");
 global.progress_box.sprite = SpriteNew();
@@ -341,6 +381,40 @@ fun layout ()
             global.logo.image = NULL;
           }
 
+        # ------------------------ Animation layout -------------------------
+        # Frames are drawn for a 2560x1440 screen (make_themes.py / the frame
+        # generators), so they are scaled by the smallest head's size relative
+        # to that, keeping their aspect ratio: the mark comes out the same size
+        # as in the static logo on every resolution. Frames are rescaled only
+        # when that scale changes, and used as they are when it is within 12%
+        # of 1 (a 1440p screen).
+        if (global.anim.count > 0)
+          {
+            local.k = Math.Min(global.safe.h / 1440, global.safe.w / 2560);
+            local.key = Math.Int(k * 1000);
+            if (key != global.anim.size)
+              {
+                global.anim.size = key;
+                local.nw = global.anim.frames[0].GetWidth();
+                local.nh = global.anim.frames[0].GetHeight();
+                local.i = 0;
+                while (i < global.anim.count)
+                  {
+                    if (Math.Abs(k - 1) <= 0.12)
+                      global.anim.scaled[i] = global.anim.frames[i];
+                    else
+                      global.anim.scaled[i] = global.anim.frames[i].Scale(Math.Int(nw * k), Math.Int(nh * k));
+                    i++;
+                  }
+              }
+            local.fw = global.anim.scaled[0].GetWidth();
+            local.fh = global.anim.scaled[0].GetHeight();
+            global.logo.y = global.canvas.y + (ch - fh) / 2;
+            global.logo.image = global.anim.scaled[0];
+            global.anim.sprite.SetImage(global.anim.scaled[global.anim.index]);
+            global.anim.sprite.SetPosition(global.canvas.x + (cw - fw) / 2, global.logo.y, 1);
+          }
+
         # ----------------------- Progress bar layout -----------------------
         # Scale the progress widgets with the smallest head (reference width
         # 1920) so they are not a tiny sliver on 4K / hi-dpi panels, clamped to
@@ -400,6 +474,19 @@ fun refresh_callback ()
   {
     if (canvas_width() != global.canvas.w || canvas_height() != global.canvas.h)
       layout();
+
+    if (global.anim.count > 0 && global.anim.size > 0)
+      {
+        global.anim.hold++;
+        if (global.anim.hold >= 2)
+          {
+            global.anim.hold = 0;
+            global.anim.index++;
+            if (global.anim.index >= global.anim.count)
+              global.anim.index = 0;
+            global.anim.sprite.SetImage(global.anim.scaled[global.anim.index]);
+          }
+      }
   }
 
 #----------------------------------------- Quit --------------------------------

@@ -32,6 +32,21 @@ python3 oled.py out --scale 0.5          # quick half-size previews
 python3 oled.py out [name ...]           # final 2560x1440 renders
 ```
 
+## Colour stills
+
+Not every desktop is OLED-black. These are 2560×1440 stills in colour, most
+of them light: `Maze-Papercut`, `Maze-Bauhaus`, `Maze-Riso`, `Maze-Forest`,
+`Maze-Isomark` (`gen_v8.py`) and `Maze-Clay`, `Maze-Terrazzo`, `Maze-Facet`,
+`Maze-Seigaiha`, `Maze-Lake`, `Maze-Strata` (`gen_v9.py`). The mark is drawn
+from the rectangles of `design/maze-linux/maze-linux-mark.svg`, so it stays
+sharp at any size.
+
+```sh
+cd design/wallpapers
+python3 gen_v8.py <out> [name ...]   # papercut bauhaus riso forest isomark
+python3 gen_v9.py <out> [name ...]   # clay terrazzo facet seigaiha lake strata
+```
+
 ## Live wallpapers
 
 The `(live)` packages (`Maze-Pulse`, `Maze-Rain`, `Maze-Orbit`, `Maze-Scan`,
@@ -50,6 +65,40 @@ python3 render_live.py [name ...]          # videos -> maze-branding/usr/share/w
 Dust also ships as a still: `Maze-Dust` ("Maze Dust") is a 2560×1440 PNG of
 the same design (`python3 live2d.py <out> dust`), and its video lives in
 `Maze-Dust-Live`.
+
+## Boot splash animations
+
+`maze` (the default) shows the static logo. Ten variants play an animation in
+its place, on the same true-black screen:
+
+* `maze-draw`, `maze-breathe`, `maze-shine`, `maze-trace`: drawn as SVG
+  (`svg_designs.py`); breathe, shine and trace also set MAZE LINUX.
+* `maze-chrome`, `maze-layers`, `maze-light`: rendered in Blender
+  (`blender_anim.py`).
+* `maze-flow`, `maze-radar`, `maze-echo`: 2D (`gen_v2.py`).
+
+They share one `maze.script`, which loops `frame-NN.png` at 25 fps when a theme
+ships them and shows `logo.png` when it does not. Frames are drawn for a
+2560x1440 screen and scaled by the screen's size, so the mark matches the static
+logo everywhere. Plymouth only copies the selected theme's own directory into
+the initramfs, so each variant is a full copy of the default theme plus its
+frames.
+
+```sh
+cd design/plymouth
+python3 svg_designs.py adaylar-svg                               # draw, breathe, shine, trace
+python3 gen_v2.py adaylar                                        # flow, radar, echo
+blender -b --factory-startup -P blender_anim.py -- krom adaylar  # also: katman, isik
+python3 make_themes.py              # -> maze-branding/usr/share/plymouth/themes/maze-*
+```
+
+To see a theme without rebooting, `sh design/plymouth/preview.sh maze-radar`
+plays it in a window (no root; the configured theme and the boot image are not
+touched). With no argument it shows every installed Maze theme in turn.
+
+Re-run `make_themes.py` after editing the default theme. To switch by hand:
+`sudo plymouth-set-default-theme maze-radar && sudo maze-initramfs-rebuild`
+(the splash lives inside the Unified Kernel Image).
 
 ## Installation
 

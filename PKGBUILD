@@ -17,7 +17,7 @@
 #                                   never wanted on an installed system.
 
 pkgname=maze-branding
-pkgver=1.11.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Maze Linux branding — Plymouth theme, SDDM OLED theme, wallpapers, logos, fastfetch logo"
 arch=('any')

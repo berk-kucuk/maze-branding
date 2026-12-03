@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Shine
+Description=A soft band of light passes over the Maze Linux logo
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-shine
+ScriptFile=/usr/share/plymouth/themes/maze-shine/maze.script

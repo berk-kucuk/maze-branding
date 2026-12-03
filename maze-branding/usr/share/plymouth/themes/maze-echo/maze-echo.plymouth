@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Echo
+Description=Echoes of the mark's frame spread out like sonar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-echo
+ScriptFile=/usr/share/plymouth/themes/maze-echo/maze.script

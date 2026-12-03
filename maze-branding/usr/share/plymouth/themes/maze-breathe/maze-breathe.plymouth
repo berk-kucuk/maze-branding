@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Breathe
+Description=The mark breathes softly above MAZE LINUX
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-breathe
+ScriptFile=/usr/share/plymouth/themes/maze-breathe/maze.script

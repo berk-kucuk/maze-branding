@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Chrome
+Description=Polished metal mark turning gently in studio light
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-chrome
+ScriptFile=/usr/share/plymouth/themes/maze-chrome/maze.script

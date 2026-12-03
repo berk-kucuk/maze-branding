@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Draw
+Description=A fine line draws the mark, which fills in and fades
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-draw
+ScriptFile=/usr/share/plymouth/themes/maze-draw/maze.script

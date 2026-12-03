@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Radar
+Description=A radar beam turns round the mark
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-radar
+ScriptFile=/usr/share/plymouth/themes/maze-radar/maze.script

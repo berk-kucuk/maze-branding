@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Flow
+Description=Light flows through the corridors of the maze
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-flow
+ScriptFile=/usr/share/plymouth/themes/maze-flow/maze.script
