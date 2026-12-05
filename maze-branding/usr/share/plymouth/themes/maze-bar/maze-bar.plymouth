@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Bar
+Description=A soft glint crosses the mark above a hairline boot progress bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-bar
+ScriptFile=/usr/share/plymouth/themes/maze-bar/maze.script

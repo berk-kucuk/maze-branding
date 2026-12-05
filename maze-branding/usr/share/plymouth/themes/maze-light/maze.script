@@ -104,6 +104,9 @@ global.anim.count = 0;
 global.anim.index = 0;
 global.anim.hold = 0;
 global.anim.size = 0;
+# Frame the loop returns to after the last one. 0 = the whole animation repeats;
+# make_themes.py sets it for a theme whose first frames are a one-time intro.
+global.anim.loop_from = 0;
 if (global.has_logo)
   {
     local.more = 1;
@@ -483,7 +486,7 @@ fun refresh_callback ()
             global.anim.hold = 0;
             global.anim.index++;
             if (global.anim.index >= global.anim.count)
-              global.anim.index = 0;
+              global.anim.index = global.anim.loop_from;
             global.anim.sprite.SetImage(global.anim.scaled[global.anim.index]);
           }
       }

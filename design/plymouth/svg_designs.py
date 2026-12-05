@@ -3,7 +3,8 @@
 
     python3 svg_designs.py <out-dir> [name ...]
 
-Designs: cizim (draw), nefes (breathe), parilti (shine), iz (trace). Each frame
+Designs: cizim (draw), nefes (breathe), parilti (shine), iz (trace),
+yigin (stack), cubuk (bar), yazi (type), gri (silver). Each frame
 is a static 1920x1080 SVG of the whole screen at time t (true black #000, the
 mark at the size the static splash uses), rasterised with rsvg-convert at
 2560x1440, then cropped to a box centred on the screen. So the frames are drawn
@@ -40,6 +41,7 @@ def font(name):
     raise SystemExit(f"{name} not found")
 
 SEMI, LIGHT = font("Inter Display SemiBold"), font("Inter Display Light")
+BOLD = font("Inter Display Bold")
 
 def walls(cx, cy, size):
     s = size / (SRC1 - SRC0)
@@ -157,7 +159,7 @@ def parilti(t):
 def iz(t):
     """Trace: the mark dimmed; a short stretch of light runs along every wall,
     lighting the wall from inside (clipped to the mark, so nothing glows
-    outside the maze), with MAZE LINUX set small and wide underneath."""
+    outside the maze), with MAZE LINUX set in bold, fairly tight caps underneath."""
     my = CY - 20
     m = mark_d(CX, my, MARK)
     wall = (138 - 72) / (SRC1 - SRC0) * MARK
@@ -173,11 +175,227 @@ def iz(t):
                  f'<path fill="none" stroke="#fff" stroke-width="{wall * 2:.2f}" stroke-linecap="round" '
                  f'stroke-dasharray="{on * 0.55:.2f} {L - on * 0.55:.2f}" stroke-dashoffset="{off - on * 0.2:.2f}" d="{loop_d(pts)}"/>')
     body = (f'<path fill="{INK}" opacity="0.32" d="{m}"/><g clip-path="url(#c)">{runs}</g>'
-            f'<path fill="{INK}" opacity="0.6" d="{word("MAZE LINUX", SEMI, 12, 190, CX, my + MARK / 2 + 62)}"/>')
+            f'<path fill="{INK}" opacity="0.96" d="{word("MAZE LINUX", BOLD, 15, 164, CX, my + MARK / 2 + 58)}"/>')
     return svg(body, defs)
 
 
-DESIGNS = {"cizim": (3.6, cizim), "nefes": (3.2, nefes), "parilti": (3.4, parilti), "iz": (3.0, iz)}
+# ---------------------------------------------------------------- restrained set
+# yigin, cubuk, yazi, gri: the plain lockups (see konsept3.py). Each loop starts
+# and ends on black or on its resting state, so the cycle has no visible seam.
+MED = font("Inter Display Medium")
+
+def _mark(cx, cy, fill=INK, op=1.0, extra=""):
+    return f'<path fill="{fill}" opacity="{op:.3f}" {extra} d="{mark_d(cx, cy, MARK)}"/>'
+
+def _txt(text, f, cap, w, x, y, op=1.0, dy=0.0, extra=""):
+    return f'<path fill="{INK}" opacity="{op:.3f}" {extra} transform="translate(0 {dy:.2f})" d="{word(text, f, cap, w, x, y)}"/>'
+
+def _fade(t, a, b, c, d):
+    """in over [a, b], out over [c, d]; 1 in between."""
+    return ease(seg(t, a, b)) * (1 - ease(seg(t, c, d)))
+
+def yigin(t):
+    """Stack: the mark opens from its centre like an iris, then MAZE over LINUX
+    rises in beneath it; hold; everything fades back to black."""
+    my = CY - 47
+    r = 20 + ease(seg(t, 0.02, 0.40)) * 130
+    defs = ('<radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            f'<mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><circle cx="{CX}" cy="{my}" r="{r:.2f}" fill="url(#g)"/></mask>')
+    out = 1 - ease(seg(t, 0.82, 0.97))
+    a1 = ease(seg(t, 0.30, 0.50)) * out
+    a2 = ease(seg(t, 0.38, 0.58)) * out
+    body = (f'<g opacity="{out:.3f}" mask="url(#k)">{_mark(CX, my)}</g>'
+            + _txt("MAZE", BOLD, 24, 108, CX, CY + 77, a1, (1 - ease(seg(t, 0.30, 0.50))) * 7)
+            + _txt("LINUX", LIGHT, 24, 108, CX, CY + 113, 0.85 * a2, (1 - ease(seg(t, 0.38, 0.58))) * 7))
+    return svg(body, defs)
+
+def _glint(t, a, b, x0, x1, skew, cx_, cy_, op):
+    """A soft band of light crossing the mark between t=a and t=b."""
+    p = ease(seg(t, a, b))
+    x = x0 + (x1 - x0) * p
+    m = mark_d(cx_, cy_, MARK)
+    defs = ('<linearGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity="{op}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="c"><path d="{m}"/></clipPath>')
+    band = (f'<g clip-path="url(#c)"><rect transform="translate({x:.2f} 0) skewX({skew})" x="{cx_ - 150}" y="{cy_ - 120}" '
+            f'width="90" height="240" fill="url(#sh)"/></g>')
+    return defs, band
+
+def cubuk(t):
+    """Bar: a bright mark with MAZE LINUX beneath. One soft diagonal glint
+    crosses the mark; the hairline progress bar under it is Plymouth's own
+    (the theme ships a 2 px box and bar), so it shows real boot progress."""
+    my = CY - 20
+    defs, band = _glint(t, 0.0, 0.5, -90, 320, -20, CX, my, 0.9)
+    body = (_mark(CX, my, op=0.9) + band + _txt("MAZE LINUX", SEMI, 16, 178, CX, my + MARK / 2 + 58, 0.92))
+    return svg(body, defs)
+
+def _glyphs(text, fnt, cap, width, cx, baseline, spread=1.0):
+    """Per-letter outlines of `text`, laid out like word() but with the letter
+    spacing scaled by `spread` (1 = the normal tracking). Returns [(path d,
+    x centre)], so each letter can be faded and moved on its own."""
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    gs = fnt.getGlyphSet(); cmap = fnt.getBestCmap(); glyf = fnt["glyf"]
+    s = cap / fnt["OS/2"].sCapHeight
+    names = [cmap[ord(c)] for c in text]
+    adv = [gs[n].width for n in names]
+    lsb0 = fnt["hmtx"][names[0]][1]
+    ink = sum(adv) - lsb0 - (adv[-1] - glyf[names[-1]].xMax)
+    track = (width / s - ink) / (len(names) - 1)
+    out = []; x = -width / s / 2 - lsb0
+    for n, a in zip(names, adv):
+        pen = SVGPathPen(gs)
+        gs[n].draw(TransformPen(pen, (s, 0, 0, -s, (x * 0 + 0), 0)))
+        out.append([pen.getCommands(), x, a])
+        x += a + track
+    res = []
+    for d, x, a in out:
+        xs = x * spread if spread != 1 else x          # spread about the word's centre
+        res.append((d, cx + xs * s, (cx + xs * s) + a * s / 2))
+    return res, s
+
+YAZI_INTRO, YAZI_LOOP = 1.0, 2.8
+
+def yazi(t):
+    """Type: MAZE LINUX alone. It fades in once while the letter spacing closes
+    a little (the first INTRO_S seconds, played once), then stays on screen and
+    breathes softly. make_themes.py loops the theme from the end of the intro
+    (LOOP_FROM), and the breath starts and ends at full brightness, so neither
+    the intro nor the loop has a seam."""
+    sec = t * (YAZI_INTRO + YAZI_LOOP)
+    if sec < YAZI_INTRO:
+        p = ease(sec / YAZI_INTRO); spread = 1.0 + 0.10 * (1 - p); op = p
+    else:
+        ph = (sec - YAZI_INTRO) / YAZI_LOOP; spread = 1.0; op = 0.86 + 0.14 * math.cos(2 * math.pi * ph)
+    cap = 20
+    gl, s = _glyphs("MAZE LINUX", SEMI, cap, 232, CX, 0, spread)
+    base = CY + cap / 2
+    body = "".join(f'<path transform="translate({x:.2f} {base})" d="{d}"/>' for (d, x, mid), c in zip(gl, "MAZE LINUX") if c != " ")
+    return svg(f'<g fill="{INK}" opacity="{op:.3f}">{body}</g>')
+
+def gri(t):
+    """Silver: the mark in a white-to-grey gradient; a soft horizontal band of
+    light slides down through it once per loop."""
+    my = CY - 20
+    top, bot = my - MARK / 2, my + MARK / 2
+    m = mark_d(CX, my, MARK)
+    y = top - 50 + ease(seg(t, 0.0, 0.55)) * (MARK + 100)
+    defs = (f'<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bot}">'
+            '<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8d8d96"/></linearGradient>'
+            f'<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="{y - 34:.2f}" x2="0" y2="{y + 34:.2f}">'
+            '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="c"><path d="{m}"/></clipPath>')
+    body = (f'<path fill="url(#g)" d="{m}"/><g clip-path="url(#c)"><rect x="{CX - 100}" y="{y - 34:.2f}" width="200" height="68" fill="url(#b)"/></g>'
+            + _txt("MAZE LINUX", SEMI, 15, 164, CX, my + MARK / 2 + 58, 0.9))
+    return svg(body, defs)
+
+
+# --------------------------------------------------------- cursor / typed set
+# satir, parantez, ustmark, sol (see konsept5.py). Like yazi, each plays a short
+# intro once and then loops from frame LOOP_FROM (make_themes.py): the typed
+# themes write the name out letter by letter and then leave the cursor blinking.
+CUR_INTRO, CUR_LOOP = 1.52, 1.2          # 38 + 30 frames at 25 fps
+CAP, WID = 20, 232
+
+def _count(sec, t0, t1, n):
+    """Letters typed so far when the typing runs from t0 to t1 (the first one
+    appears at t0)."""
+    if sec < t0: return 0
+    return min(n, int(n * (sec - t0) / (t1 - t0)) + 1)
+
+def _blink(sec):
+    """Cursor opacity: solid through the intro, then on 0.5 / off 0.4 of each
+    loop with short fades, starting and ending solid."""
+    if sec < CUR_INTRO: return 1.0
+    p = ((sec - CUR_INTRO) / CUR_LOOP) % 1.0
+    if p < 0.5: return 1.0
+    if p < 0.58: return 1 - (p - 0.5) / 0.08
+    if p < 0.92: return 0.0
+    return (p - 0.92) / 0.08
+
+def _typed(text, fnt, cap, width, cx, base, k, op=1.0, glyph_ops=None):
+    """The first k letters of text, set as in word(); returns (svg, cursor x,
+    glyph list). The cursor sits where the next letter goes, or after the
+    last letter once all are typed."""
+    gl, s = _glyphs(text, fnt, cap, width, cx, 0)
+    b = ""
+    for i, ((d, x, mid), c) in enumerate(zip(gl, text)):
+        if i < k and c != " ":
+            b += f'<path transform="translate({x:.2f} {base})" d="{d}"/>'
+    if k < len(gl):
+        cx_ = gl[k][1]
+    else:
+        x, mid = gl[-1][1], gl[-1][2]
+        cx_ = x + 2 * (mid - x) + 8
+    return f'<g fill="{INK}" opacity="{op:.3f}">{b}</g>', cx_, gl
+
+def _cursor(x, base, cap, a, w=None):
+    return f'<rect x="{x:.2f}" y="{base - cap}" width="{w or 11}" height="{cap}" fill="{INK}" opacity="{0.9 * a:.3f}"/>'
+
+CTOTAL = CUR_INTRO + CUR_LOOP
+PAR_LOOP = 2.4                           # the bracket breath is slower than a cursor blink
+
+def satir(t):
+    """Inline: the small mark fades in, MAZE LINUX is typed beside it, and the
+    cursor blinks."""
+    sec = t * CTOTAL
+    mk_s, gap = 44, 22
+    total = mk_s + gap + WID + 8 + 11; x0 = CX - total / 2
+    B = CY + CAP / 2
+    word_, cx_, _ = _typed("MAZE LINUX", SEMI, CAP, WID, x0 + mk_s + gap + WID / 2, B, _count(sec, 0.45, 1.45, 10))
+    a = ease(seg(sec, 0.0, 0.4))
+    body = _mark_at(x0 + mk_s / 2, CY, mk_s, a) + word_ + (_cursor(cx_, B, CAP, _blink(sec)) if sec > 0.4 else "")
+    return svg(body)
+
+def _mark_at(x, y, size, op):
+    return f'<path fill="{INK}" opacity="{op:.3f}" d="{mark_d(x, y, size)}"/>'
+
+def ustmark(t):
+    """Over: a small mark fades in above; MAZE LINUX is typed under it, and the
+    cursor blinks."""
+    sec = t * CTOTAL
+    B = CY + 40
+    word_, cx_, _ = _typed("MAZE LINUX", SEMI, CAP, WID, CX - 8, B, _count(sec, 0.55, 1.45, 10))
+    a = ease(seg(sec, 0.0, 0.5))
+    return svg(_mark_at(CX, CY - 40, 56, a) + word_ + (_cursor(cx_, B, CAP, _blink(sec)) if sec > 0.5 else ""))
+
+def sol(t):
+    """Flush: MAZE (bold) then LINUX (light), stacked and left-aligned, typed
+    line by line; the cursor ends after LINUX and blinks."""
+    sec = t * CTOTAL
+    x = CX - 110; capb = 38; y1, y2 = CY - 8, CY + 54
+    k1 = _count(sec, 0.15, 0.55, 4); k2 = _count(sec, 0.70, 1.30, 5)
+    w1, c1, _ = _typed("MAZE", BOLD, capb, 156, x + 78, y1, k1)
+    w2, c2, _ = _typed("LINUX", LIGHT, capb, 188, x + 94, y2, k2, 0.85)
+    a = _blink(sec)
+    cur = _cursor(c1, y1, capb, a, 20) if (sec > 0.1 and k2 == 0) else (_cursor(c2, y2, capb, a, 20) if k2 > 0 else "")
+    return svg(w1 + w2 + cur)
+
+def parantez(t):
+    """Bracket: [ MAZE LINUX ]. The name fades in as its spacing closes and the
+    brackets slide in; then the brackets breathe a few pixels in and out."""
+    sec = t * (CUR_INTRO + PAR_LOOP)
+    if sec < CUR_INTRO:
+        p = ease(sec / 1.2) if sec < 1.2 else 1.0
+        spread, op, off = 1.0 + 0.10 * (1 - p), p, 16 * (1 - p)
+    else:
+        ph = (sec - CUR_INTRO) / PAR_LOOP
+        spread, op, off = 1.0, 1.0, 3.5 * (1 - math.cos(2 * math.pi * ph)) / 2
+    B = CY + CAP / 2; h = 44; a = WID / 2 + 40 + off
+    gl, s = _glyphs("MAZE LINUX", SEMI, CAP, WID, CX, 0, spread)
+    word_ = "".join(f'<path transform="translate({x:.2f} {B})" d="{d}"/>' for (d, x, mid), c in zip(gl, "MAZE LINUX") if c != " ")
+    br = lambda sg: (f'<path fill="none" stroke="{INK}" stroke-opacity="{0.6 * op:.3f}" stroke-width="2" '
+                     f'd="M{CX + sg * (a - 8):.2f} {CY - h / 2} H{CX + sg * a:.2f} V{CY + h / 2} H{CX + sg * (a - 8):.2f}"/>')
+    return svg(br(-1) + br(1) + f'<g fill="{INK}" opacity="{op:.3f}">{word_}</g>')
+
+
+DESIGNS = {"cizim": (3.6, cizim), "nefes": (3.2, nefes), "parilti": (3.4, parilti), "iz": (3.0, iz),
+           "yigin": (3.6, yigin), "cubuk": (3.2, cubuk), "yazi": (YAZI_INTRO + YAZI_LOOP, yazi),
+           "satir": (CUR_INTRO + CUR_LOOP, satir), "parantez": (CUR_INTRO + PAR_LOOP, parantez),
+           "ustmark": (CUR_INTRO + CUR_LOOP, ustmark), "sol": (CUR_INTRO + CUR_LOOP, sol), "gri": (3.2, gri)}
 
 
 # ------------------------------------------------------------------ rendering

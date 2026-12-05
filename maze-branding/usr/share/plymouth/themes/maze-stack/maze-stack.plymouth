@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Stack
+Description=The mark opens from its centre, MAZE over LINUX rises beneath
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-stack
+ScriptFile=/usr/share/plymouth/themes/maze-stack/maze.script

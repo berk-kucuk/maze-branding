@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Over
+Description=A small mark above MAZE LINUX, typed, a blinking cursor
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-over
+ScriptFile=/usr/share/plymouth/themes/maze-over/maze.script

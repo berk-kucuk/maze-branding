@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Type
+Description=MAZE LINUX alone: it fades in once, then stays and breathes softly
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-type
+ScriptFile=/usr/share/plymouth/themes/maze-type/maze.script

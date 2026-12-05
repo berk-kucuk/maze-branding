@@ -68,11 +68,23 @@ the same design (`python3 live2d.py <out> dust`), and its video lives in
 
 ## Boot splash animations
 
-`maze` (the default) shows the static logo. Ten variants play an animation in
-its place, on the same true-black screen:
+`maze` (the default) shows the static logo. Eighteen variants play an animation
+in its place, on the same true-black screen:
 
-* `maze-draw`, `maze-breathe`, `maze-shine`, `maze-trace`: drawn as SVG
-  (`svg_designs.py`); breathe, shine and trace also set MAZE LINUX.
+* `maze-draw`, `maze-breathe`, `maze-shine`, `maze-trace`, `maze-stack`,
+  `maze-bar`, `maze-type`, `maze-silver`: drawn as SVG (`svg_designs.py`); all but
+  draw also set MAZE LINUX.
+  * `maze-trace`: light runs along the walls of the mark.
+  * `maze-stack`: the mark opens from its centre, MAZE over LINUX rises beneath.
+  * `maze-bar`: a soft glint crosses the mark; the hairline progress bar below it
+    is Plymouth's own (`design/plymouth/extra/maze-bar/`), so it shows real progress.
+  * `maze-type`: the wordmark alone; it fades in once, then stays and breathes softly.
+  * `maze-silver`: a silver mark with a band of light sliding through it.
+* `maze-inline`, `maze-bracket`, `maze-over`, `maze-flush`: typographic, with no
+  progress bar. A short intro plays once, then the theme loops from its end
+  (`LOOP_FROM` in `make_themes.py`). Inline, over and flush type MAZE LINUX out
+  letter by letter and leave a blinking cursor; bracket fades `[ MAZE LINUX ]` in
+  and lets the brackets breathe.
 * `maze-chrome`, `maze-layers`, `maze-light`: rendered in Blender
   (`blender_anim.py`).
 * `maze-flow`, `maze-radar`, `maze-echo`: 2D (`gen_v2.py`).
@@ -86,18 +98,18 @@ frames.
 
 ```sh
 cd design/plymouth
-python3 svg_designs.py adaylar-svg                               # draw, breathe, shine, trace
+python3 svg_designs.py adaylar-svg                               # draw, breathe, shine, trace, stack, bar, type, silver
 python3 gen_v2.py adaylar                                        # flow, radar, echo
 blender -b --factory-startup -P blender_anim.py -- krom adaylar  # also: katman, isik
 python3 make_themes.py              # -> maze-branding/usr/share/plymouth/themes/maze-*
 ```
 
-To see a theme without rebooting, `sh design/plymouth/preview.sh maze-radar`
+To see a theme without rebooting, `sh design/plymouth/preview.sh maze-trace`
 plays it in a window (no root; the configured theme and the boot image are not
 touched). With no argument it shows every installed Maze theme in turn.
 
 Re-run `make_themes.py` after editing the default theme. To switch by hand:
-`sudo plymouth-set-default-theme maze-radar && sudo maze-initramfs-rebuild`
+`sudo plymouth-set-default-theme maze-trace && sudo maze-initramfs-rebuild`
 (the splash lives inside the Unified Kernel Image).
 
 ## Installation

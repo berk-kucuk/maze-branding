@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Silver
+Description=A silver mark with a band of light sliding through it
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-silver
+ScriptFile=/usr/share/plymouth/themes/maze-silver/maze.script

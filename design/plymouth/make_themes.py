@@ -35,8 +35,28 @@ VARIANTS = {
     ("adaylar-svg", "cizim"):   ("maze-draw",    "Maze Linux — Draw",    "A fine line draws the mark, which fills in and fades"),
     ("adaylar-svg", "nefes"):   ("maze-breathe", "Maze Linux — Breathe", "The mark breathes softly above MAZE LINUX"),
     ("adaylar-svg", "parilti"): ("maze-shine",   "Maze Linux — Shine",   "A soft band of light passes over the Maze Linux logo"),
-    ("adaylar-svg", "iz"):      ("maze-trace",   "Maze Linux — Trace",   "Light runs along the walls of the mark, MAZE LINUX beneath"),
+    ("adaylar", "krom"):        ("maze-chrome",  "Maze Linux — Chrome",  "Polished metal mark turning gently in studio light"),
+    ("adaylar", "katman"):      ("maze-layers",  "Maze Linux — Layers",  "The rings of the mark part in depth and lock back together"),
+    ("adaylar", "isik"):        ("maze-light",   "Maze Linux — Light",   "A blade of light sweeps across a graphite mark"),
+    ("adaylar", "akis"):        ("maze-flow",    "Maze Linux — Flow",    "Light flows through the corridors of the maze"),
+    ("adaylar", "tarama"):      ("maze-radar",   "Maze Linux — Radar",   "A radar beam turns round the mark"),
+    ("adaylar", "yanki"):       ("maze-echo",    "Maze Linux — Echo",    "Echoes of the mark's frame spread out like sonar"),
+    ("adaylar-svg", "cizim"):   ("maze-draw",    "Maze Linux — Draw",    "A fine line draws the mark, which fills in and fades"),
+    ("adaylar-svg", "nefes"):   ("maze-breathe", "Maze Linux — Breathe", "The mark breathes softly above MAZE LINUX"),
+    ("adaylar-svg", "parilti"): ("maze-shine",   "Maze Linux — Shine",   "A soft band of light passes over the Maze Linux logo"),
+    ("adaylar-svg", "iz"):    ("maze-trace",  "Maze Linux — Trace",  "Light runs along the walls of the mark, MAZE LINUX beneath"),
+    ("adaylar-svg", "yigin"): ("maze-stack",  "Maze Linux — Stack",  "The mark opens from its centre, MAZE over LINUX rises beneath"),
+    ("adaylar-svg", "cubuk"): ("maze-bar",    "Maze Linux — Bar",    "A soft glint crosses the mark above a hairline boot progress bar"),
+    ("adaylar-svg", "yazi"):  ("maze-type",   "Maze Linux — Type",   "MAZE LINUX alone: it fades in once, then stays and breathes softly"),
+    ("adaylar-svg", "satir"):    ("maze-inline",  "Maze Linux — Inline",  "A small mark, MAZE LINUX typed beside it, a blinking cursor"),
+    ("adaylar-svg", "parantez"): ("maze-bracket", "Maze Linux — Bracket", "[ MAZE LINUX ] fades in, the brackets breathe"),
+    ("adaylar-svg", "ustmark"):  ("maze-over",    "Maze Linux — Over",    "A small mark above MAZE LINUX, typed, a blinking cursor"),
+    ("adaylar-svg", "sol"):      ("maze-flush",   "Maze Linux — Flush",   "MAZE over LINUX typed flush left, a blinking cursor"),
+    ("adaylar-svg", "gri"):   ("maze-silver", "Maze Linux — Silver", "A silver mark with a band of light sliding through it"),
 }
+# files a variant ships in place of the default theme's (design/plymouth/extra/<theme>/)
+# themes whose first frames play once (an intro) and then loop from this frame
+LOOP_FROM = {"maze-type": 25, "maze-inline": 38, "maze-bracket": 38, "maze-over": 38, "maze-flush": 38}
 SQUARE_1440 = 245           # 360 px square frames -> their size on a 1440p screen (17% of its height)
 LOGO_1440 = 259             # logo.png's height on a 1440p screen (18% of its height, see maze.script)
 PREVIEW = (800, 450)        # preview.png: what KDE's Boot Splash Screen module shows
@@ -88,6 +108,15 @@ def main():
             if im.width == im.height == 360:
                 im = im.resize((SQUARE_1440, SQUARE_1440), Image.LANCZOS)
             im.save(os.path.join(out, f), optimize=True)
+        if d in LOOP_FROM:
+            sp = os.path.join(out, "maze.script")
+            txt = open(sp).read()
+            assert "global.anim.loop_from = 0;" in txt
+            open(sp, "w").write(txt.replace("global.anim.loop_from = 0;", f"global.anim.loop_from = {LOOP_FROM[d]};"))
+        extra = os.path.join(HERE, "extra", d)
+        if os.path.isdir(extra):
+            for f in os.listdir(extra):
+                shutil.copy2(os.path.join(extra, f), out)
         with open(os.path.join(out, f"{d}.plymouth"), "w") as fh:
             fh.write(PLYMOUTH.format(name=name, desc=desc, dir=d))
         mid = Image.open(os.path.join(out, fr[len(fr) // 2]))

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Maze Linux — Inline
+Description=A small mark, MAZE LINUX typed beside it, a blinking cursor
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/maze-inline
+ScriptFile=/usr/share/plymouth/themes/maze-inline/maze.script
