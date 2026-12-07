@@ -10,3 +10,8 @@ __pycache__/
 
 # Plymouth animation candidates, likewise: render output, not sources.
 design/plymouth/adaylar*/
+
+# --- Build artifacts, caches and local files ---
+*.py[cod]
+dist-pkg/
+.env
