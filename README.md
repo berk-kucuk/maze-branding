@@ -11,7 +11,9 @@ into a pacman package.
 | `usr/share/sddm/themes/maze-oled/` | SDDM OLED login theme |
 | `usr/share/wallpapers/Maze*` | Wallpaper set: stills, animated GIFs and `(live)` video loops for Maze Wallpaper |
 | `usr/share/pixmaps/maze-logo.png`, `maze-simple-logo.png` | Shared logos used by the Maze GUI apps and `.desktop` icons |
-| `usr/share/pixmaps/maze-user-avatar.png` | Default user avatar |
+| `usr/share/pixmaps/maze-user-avatar.png` | Default user avatar (frosted glass); the installer copies it to each new account |
+| `usr/share/plasma/avatars/Maze *.png` | Maze avatars offered in System Settings > Users: Frosted Glass, Chrome Tile, Neon, Isometric |
+| `usr/share/maze/maze-avatar-migrate`, `maze-branding.install` | On upgrade, swaps an OLD Maze default avatar for the current one (AccountsService icon and `~/.face.icon`); a picture the user chose is never touched |
 | `usr/share/maze/fastfetch-logo.txt` | Fastfetch ASCII logo |
 | `etc/sddm.conf.d/20-maze-theme.conf` | Selects the SDDM OLED theme |
 

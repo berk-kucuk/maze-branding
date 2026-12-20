@@ -18,10 +18,10 @@
 
 pkgname=maze-branding
 pkgver=2.2.0
-pkgrel=2
+pkgrel=6
 pkgdesc="Maze Linux branding — Plymouth theme, SDDM OLED theme, wallpapers, logos, fastfetch logo"
 arch=('any')
-url="https://mazelinux.berkkucukk.com.tr"
+url="https://mazelinux.com.tr"
 license=('GPL3')
 # maze-wallpaper is the Maze desktop's wallpaper: its Plasma plugin
 # (com.mazelinux.wallpaper) is what maze-plasma-config's skel and layouts and
@@ -49,6 +49,7 @@ backup=(
   'usr/share/icons/hicolor/512x512/apps/mazelinux.png'
   'usr/share/sddm/themes/breeze/theme.conf.user'
 )
+install=maze-branding.install
 source=()
 
 package() {

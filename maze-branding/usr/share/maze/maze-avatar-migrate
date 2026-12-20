@@ -1,0 +1,42 @@
+#!/bin/bash
+#
+# maze-avatar-migrate — give existing accounts the current Maze default avatar.
+#
+# The installer copies /usr/share/pixmaps/maze-user-avatar.png to each new
+# user's ~/.face.icon and /var/lib/AccountsService/icons/<user>. Those are
+# copies, so a new default in this package never reaches existing accounts.
+# Run from maze-branding.install on upgrade.
+#
+# Only a picture that is byte-identical to an OLD Maze default is replaced: a
+# photo or avatar the user picked is never touched.
+set -u
+
+NEW=/usr/share/pixmaps/maze-user-avatar.png
+[ -r "$NEW" ] || exit 0
+
+# sha256 of every Maze default avatar shipped before the current one
+OLD_SUMS="5ff08ea0cba8aba37929ffabee6dee9ad15a6b307073be13cafb978a52b66a6c"
+
+is_old() {
+  local sum
+  sum=$(sha256sum "$1" 2>/dev/null | cut -d' ' -f1) || return 1
+  case " $OLD_SUMS " in *" $sum "*) return 0 ;; esac
+  return 1
+}
+
+# AccountsService icons: root-owned directory, safe to write as root.
+for icon in /var/lib/AccountsService/icons/*; do
+  [ -f "$icon" ] && [ ! -L "$icon" ] || continue
+  is_old "$icon" && cp -f "$NEW" "$icon"
+done
+
+# ~/.face.icon: the home belongs to the user, so write AS that user. Writing as
+# root into a directory the user controls could be redirected by a symlink.
+getent passwd | while IFS=: read -r user _ uid _ _ home _; do
+  [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || continue
+  face="$home/.face.icon"
+  [ -f "$face" ] && [ ! -L "$face" ] || continue
+  is_old "$face" || continue
+  runuser -u "$user" -- cp -f "$NEW" "$face" 2>/dev/null || true
+done
+exit 0

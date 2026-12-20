@@ -1,0 +1,4 @@
+post_upgrade() {
+  # replace the old Maze default avatar on existing accounts (never a user's own)
+  /usr/share/maze/maze-avatar-migrate
+}
