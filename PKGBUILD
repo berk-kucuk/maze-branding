@@ -18,7 +18,7 @@
 
 pkgname=maze-branding
 pkgver=2.2.0
-pkgrel=6
+pkgrel=7
 pkgdesc="Maze Linux branding — Plymouth theme, SDDM OLED theme, wallpapers, logos, fastfetch logo"
 arch=('any')
 url="https://mazelinux.com.tr"
@@ -35,6 +35,7 @@ optdepends=(
 )
 # The SDDM theme selection is admin-tunable; preserve edits across upgrades.
 backup=(
+  'etc/sddm.conf.d/10-maze-wayland-greeter.conf'
   'etc/sddm.conf.d/20-maze-theme.conf'
   # ── Adopted from the ISO's airootfs (2026-09) ──────────────────────────────
   # These used to exist only in the live image, so installed machines carried
