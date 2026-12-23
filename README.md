@@ -9,7 +9,6 @@ into a pacman package.
 | ---- | -------- |
 | `usr/share/plymouth/themes/maze/` | Plymouth boot-splash theme |
 | `usr/share/sddm/themes/maze-oled/` | SDDM OLED login theme |
-| `usr/share/wallpapers/Maze*` | Wallpaper set: stills, animated GIFs and `(live)` video loops for Maze Wallpaper |
 | `usr/share/pixmaps/maze-logo.png`, `maze-simple-logo.png` | Shared logos used by the Maze GUI apps and `.desktop` icons |
 | `usr/share/pixmaps/maze-user-avatar.png` | Default user avatar (frosted glass); the installer copies it to each new account |
 | `usr/share/plasma/avatars/Maze *.png` | Maze avatars offered in System Settings > Users: Frosted Glass, Chrome Tile, Neon, Isometric |
@@ -20,53 +19,9 @@ into a pacman package.
 `maze-tools` depends on this package for the shared `maze-*-logo.png` files (they
 used to be duplicated; they now live here to avoid a file conflict).
 
-## OLED stills
-
-`Maze-Prism`, `Maze-Flow`, `Maze-Trace`, `Maze-Field`, `Maze-Signal` and
-`Maze-Dawn` are procedural 2560×1440 stills on a true-black (0,0,0)
-background. They need no Blender: the mark is rebuilt as vector geometry from
-`design/wallpapers/blender/mark.json` and every effect is driven by its exact
-signed distance field.
-
-```sh
-cd design/wallpapers/oled
-python3 oled.py out --scale 0.5          # quick half-size previews
-python3 oled.py out [name ...]           # final 2560x1440 renders
-```
-
-## Colour stills
-
-Not every desktop is OLED-black. These are 2560×1440 stills in colour, most
-of them light: `Maze-Papercut`, `Maze-Bauhaus`, `Maze-Riso`, `Maze-Forest`,
-`Maze-Isomark` (`gen_v8.py`) and `Maze-Clay`, `Maze-Terrazzo`, `Maze-Facet`,
-`Maze-Seigaiha`, `Maze-Lake`, `Maze-Strata` (`gen_v9.py`). The mark is drawn
-from the rectangles of `design/maze-linux/maze-linux-mark.svg`, so it stays
-sharp at any size.
-
-```sh
-cd design/wallpapers
-python3 gen_v8.py <out> [name ...]   # papercut bauhaus riso forest isomark
-python3 gen_v9.py <out> [name ...]   # clay terrazzo facet seigaiha lake strata
-```
-
-## Live wallpapers
-
-The `(live)` packages (`Maze-Pulse`, `Maze-Rain`, `Maze-Orbit`, `Maze-Scan`,
-`Maze-Depth`, `Maze-Wave`, `Maze-Dust-Live`, `Maze-Neon`,
-`Maze-Caustics`, `Maze-Weave`, `Maze-Radar`) are seamless 1920×1080 H.264
-loops. Video is decoded by the GPU and paused by the plugin whenever a window
-covers the desktop, so it is the lightest way to animate the wallpaper. They
-are generated, not hand-made:
-
-```sh
-cd design/wallpapers/live
-python3 live2d.py ../adaylar-live          # review stills + contact sheet
-python3 render_live.py [name ...]          # videos -> maze-branding/usr/share/wallpapers
-```
-
-Dust also ships as a still: `Maze-Dust` ("Maze Dust") is a 2560×1440 PNG of
-the same design (`python3 live2d.py <out> dust`), and its video lives in
-`Maze-Dust-Live`.
+The wallpapers live in their own package, `maze-wallpaper-collection`, which this one
+depends on. A change to the boot themes here makes every machine rebuild its
+Unified Kernel Images; a new wallpaper must not.
 
 ## Boot splash animations
 

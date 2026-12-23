@@ -5,12 +5,12 @@
 Scenes: krom, katman, isik. Each writes <out-dir>/<scene>/frame-NN.png, a
 seamless loop of N frames, SIZE x SIZE, on true black: the world emits nothing
 and every light is invisible to the camera, so the background stays 0,0,0.
-The mark is built from design/wallpapers/blender/mark.json (scenes.py).
+The mark is built from design/plymouth/common/mark.json (scenes.py).
 """
 import bpy, json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BL = os.path.join(HERE, "..", "wallpapers", "blender")
+BL = os.path.join(HERE, "common")
 sys.path.insert(0, BL)
 import scenes as S
 from scenes import mat, bevel, grid_mesh, aim

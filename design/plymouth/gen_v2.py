@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import RECTS, C, SIZE, FPS, N
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "wallpapers"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "common"))
 from fblur import gblur
 
 SS = 2
@@ -23,7 +23,7 @@ FULL = SIZE * SS
 PAD = 0.16
 WHITE = np.array([242, 242, 244], np.float32) / 255
 here = os.path.dirname(os.path.abspath(__file__))
-_mj = os.path.join(here, "..", "wallpapers", "blender", "mark.json")
+_mj = os.path.join(here, "common", "mark.json")
 
 
 # ------------------------------------------------------------------ 2D helpers

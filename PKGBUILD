@@ -1,10 +1,13 @@
 # Maintainer: Berk Küçük <dev.berkkucukk@gmail.com>
 #
 # maze-branding — the Maze Linux visual identity: Plymouth boot theme, SDDM
-# OLED login theme, wallpapers, logos and the fastfetch ASCII logo — and, through
-# maze-wallpaper, the desktop wallpaper itself (live wallpapers, active blur,
-# media mode). Extracted
+# OLED login theme, logos and the fastfetch ASCII logo — and, through
+# maze-wallpaper-collection and maze-wallpaper, the desktop wallpaper itself. Extracted
 # from the ISO's airootfs overlay into a pacman package.
+#
+# The wallpapers moved to maze-wallpaper-collection in 2.4.0: any upgrade of this package
+# touches usr/share/plymouth/themes/ and so rebuilds the Unified Kernel Images
+# (maze-secureboot's hook). Keep things that change often out of here.
 #
 # Payload lives verbatim under ./maze-branding/ (a mirror of the target
 # filesystem); package() copies it into $pkgdir.
@@ -17,17 +20,19 @@
 #                                   never wanted on an installed system.
 
 pkgname=maze-branding
-pkgver=2.2.0
-pkgrel=7
-pkgdesc="Maze Linux branding — Plymouth theme, SDDM OLED theme, wallpapers, logos, fastfetch logo"
+pkgver=2.4.0
+pkgrel=2
+pkgdesc="Maze Linux branding — Plymouth theme, SDDM OLED theme, logos, fastfetch logo"
 arch=('any')
 url="https://mazelinux.com.tr"
 license=('GPL3')
 # maze-wallpaper is the Maze desktop's wallpaper: its Plasma plugin
 # (com.mazelinux.wallpaper) is what maze-plasma-config's skel and layouts and
 # maze-tools' maze-apply-wallpaper put on every screen, and its app is how the
-# wallpapers shipped here are chosen.
-depends=('maze-wallpaper>=1.5.0')
+# wallpapers are chosen. maze-wallpaper-collection holds the pictures themselves; the SDDM
+# theme and the default desktop both use Maze-Dust from it, and depending on it
+# is what brings it to machines installed before the split.
+depends=('maze-wallpaper>=1.5.0' 'maze-wallpaper-collection')
 optdepends=(
   'plymouth: boot splash theme'
   'sddm: OLED login theme'
